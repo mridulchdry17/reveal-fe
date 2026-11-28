@@ -36,7 +36,9 @@ export function LikesScreen() {
       <header className="flex flex-col gap-2 pb-2">
         <h1 className="m-0 font-display text-[44px] leading-none font-normal">Likes</h1>
         <p className="m-0 text-sm leading-normal text-muted">
-          They liked one of your answers. Match now, or guess theirs first to see their photo a little clearer.
+          {tab === 'received'
+            ? 'They liked one of your answers. Match now, or guess theirs first to see their photo a little clearer.'
+            : 'Answers you liked. They can match you straight back, and you can take a like back while it waits.'}
         </p>
         <div role="tablist" aria-label="Likes" className="mt-3 flex gap-1 rounded-full bg-surface-2 p-1">
           {tabs.map((t) => (

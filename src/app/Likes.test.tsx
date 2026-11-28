@@ -28,6 +28,7 @@ describe('Likes', () => {
     // Likes is a tab now: no way "back" to Chats.
     expect(screen.queryByRole('link', { name: /← Chats/ })).not.toBeInTheDocument()
 
+    expect(screen.getByText(/They liked one of your answers/)).toBeInTheDocument()
     const card = screen.getByRole('article', { name: 'Sunset chaser' })
     expect(card).toHaveTextContent('Got 2 of 3 of yours right')
     expect(card).toHaveTextContent('Your hot take')
@@ -36,6 +37,8 @@ describe('Likes', () => {
     expect(within(card).getByRole('button', { name: 'Not for me' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('tab', { name: 'Sent · 1' }))
+    expect(screen.getByText(/Answers you liked/)).toBeInTheDocument()
+    expect(screen.queryByText(/They liked one of your answers/)).not.toBeInTheDocument()
     const sent = screen.getByRole('article', { name: 'Lost playlist' })
     expect(sent).toHaveTextContent('Their prompt')
     expect(sent).toHaveTextContent('“Rain ruins plans, never moods”')
